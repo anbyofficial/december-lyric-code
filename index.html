@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>December · lyric code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine/lyric-code.css">
+</head>
+<body>
+<script src="song/lyrics.js"></script>
+<script src="song/audio.js"></script>
+<script>
+  window.SONG = {
+    title: "December",
+    subtitle: "lyric code",
+    audio: "song/December.mp3",
+    start: 0,                      // lagu mulai dari detik 0: intro ~5 detik, lalu lirik
+    span: [5, 32],                 // kalau timing belum diatur: lirik disebar rata dari detik 5 sampai 32
+    snow: true,
+    shake: 1.1, typos: true,
+    colors: { accent: "#7fc4ff", cursor: "#a8d8ff", keys: "110,150,255", glow: "120,190,255" },
+    tabs: ["december.js"], file: "december.js",
+    problems: "⚠ 0 memories found",
+    // intro (sebelum lirik pertama di detik 5): tiap `at` dihitung mundur dari lirik pertama
+    intro: [
+      { at: -2.3, code: [{ c: "cm",  s: "/** december.js */" }] },
+      { at: -1.5, code: [{ c: "kw",  s: "const " }, { c: "fn", s: "month" }, { c: "pu", s: " = " }, { c: "str", s: '"december"' }, { c: "pu", s: ";" }] },
+      { at: -0.8, code: [{ c: "kw",  s: "let " }, { c: "fn", s: "hope" }, { c: "pu", s: " = " }, { c: "kw", s: "null" }, { c: "pu", s: ";" }] },
+    ],
+    // kata bertema: col = warna kilat, amt = guncangan, bpm = perubahan detak
+    kinds: {
+      pain:  { words: ["pain", "killing", "passed", "floor"],                              col: "255,70,90",   amt: 0.7,  bpm: 22 },
+      cold:  { words: ["december", "lonely", "long"],                                      col: "130,200,255", amt: 0.55, bpm: -8 },
+      final: { words: ["never", "permanent", "last"],                                      col: "255,40,60",   amt: 0.85, bpm: 18 },
+      warm:  { words: ["hope", "ballroom", "perfect", "rose", "red", "house", "doors", "wish"], col: "255,150,175", amt: 0.4,  bpm: 6 },
+    },
+    decoys: ["snow", "frost", "ballroom", "rose_red", "door", "memory_leak", "remember", "null", "undefined", "return",
+      "await", "promise", "ghost", "silence", "echo", "void", "ache", "lonely_loop", "winter", "ice"],
+    ending: {
+      mood: "sad", heartStops: 11, fadeAt: 13, powerOffAt: 16,
+      script: [
+        { at: 0.0, type: "node december.js", cps: 11, cls: "cmdline", prompt: true },
+        { at: 2.4, print: "✖ ReferenceError: you is not defined", cls: "err",
+          hit: { amt: 0.25, red: 0.3, col: "200,40,50" }, status: '<span class="bad">✖ 1 problem: you is not defined</span>' },
+        { at: 3.0, print: "    at december (december.js:∞:1)", cls: "d" },
+        { at: 5.2, type: "// see you next december", cps: 7, cls: "cmt", prompt: true, erase: { after: 1.8, cps: 11 } },
+      ],
+    },
+  };
+</script>
+<script src="engine/lyric-code.js"></script>
+</body>
+</html>
