@@ -1,6 +1,4 @@
 SYARAT📌 Minimal Follow, LIKE dan kasih BINTANGnya wok⭐🌟✨
-Udah Gratis gak Follow, Dasar gak tau TERIMAKASIH.
-
 DECEMBER · lyric code
 =====================
 PAKAI
